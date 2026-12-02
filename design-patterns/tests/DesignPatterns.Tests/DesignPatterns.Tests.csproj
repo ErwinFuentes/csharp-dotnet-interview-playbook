@@ -24,6 +24,11 @@
     <ProjectReference Include="..\..\src\Decorator\Decorator.csproj" />
     <ProjectReference Include="..\..\src\Observer\Observer.csproj" />
     <ProjectReference Include="..\..\src\Adapter\Adapter.csproj" />
+    <ProjectReference Include="..\..\src\DependencyInjection\DependencyInjection.csproj" />
+    <ProjectReference Include="..\..\src\RepositoryUnitOfWork\RepositoryUnitOfWork.csproj" />
+    <ProjectReference Include="..\..\src\Builder\Builder.csproj" />
+    <ProjectReference Include="..\..\src\Mediator\Mediator.csproj" />
+    <ProjectReference Include="..\..\src\ChainOfResponsibility\ChainOfResponsibility.csproj" />
   </ItemGroup>
 
 </Project>

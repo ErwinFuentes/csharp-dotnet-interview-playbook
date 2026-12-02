@@ -1,8 +1,10 @@
 # Design Patterns in C# / .NET 10
 
-The 5 design patterns that come up most in .NET backend interviews. Each one is a runnable project with a "before" version showing the code smell, the pattern applied, tests, and interview questions.
+The 10 design patterns that come up most in .NET backend interviews. Each one is a runnable project with a "before" version showing the code smell, the pattern applied, tests, and interview questions.
 
 All patterns use the same **e-commerce order flow** as their domain, so you learn the domain once and focus on the patterns.
+
+### Part 1: Classic GoF patterns
 
 | Pattern | Category | Order-flow scenario | Where .NET uses it |
 |---|---|---|---|
@@ -12,16 +14,27 @@ All patterns use the same **e-commerce order flow** as their domain, so you lear
 | [Observer](src/Observer/README.md) | Behavioral | React when an order is placed | C# `event`, `IObservable<T>` |
 | [Adapter](src/Adapter/README.md) | Structural | Wrap a third-party shipping SDK | `StreamReader`, `IChatClient` providers |
 
+### Part 2: Patterns .NET applications are built around
+
+| Pattern | Category | Order-flow scenario | Where .NET uses it |
+|---|---|---|---|
+| [Dependency Injection](src/DependencyInjection/README.md) | Architectural (IoC) | Wire up checkout; lifetimes and captive dependencies | All of ASP.NET Core |
+| [Repository + Unit of Work](src/RepositoryUnitOfWork/README.md) | Data access | Save an order and reserve stock atomically in **SQL Server** | `DbContext`, `DbSet<T>` |
+| [Builder](src/Builder/README.md) | Creational | Build a valid order with discounts, shipping, and gifts | `WebApplication.CreateBuilder`, `StringBuilder` |
+| [Mediator (+ CQRS)](src/Mediator/README.md) | Behavioral | Commands, queries, and pipeline behaviors | MediatR-style libraries |
+| [Chain of Responsibility](src/ChainOfResponsibility/README.md) | Behavioral | Validate an order: stock → fraud → credit | ASP.NET Core middleware |
+
 ## Running
 
-Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). The Repository + Unit of Work project also needs SQL Server. **LocalDB** (installed with Visual Studio) works out of the box. See [its README](src/RepositoryUnitOfWork/README.md#database-setup) to use another instance.
 
 ```bash
 cd design-patterns
 
-dotnet build                          # build everything
-dotnet test                           # run all tests
-dotnet run --project src/Strategy     # run one pattern's demo
+dotnet build                                   # build everything
+dotnet test                                    # run all tests (includes SQL Server tests)
+dotnet test --filter "Category!=SqlServer"     # run all tests without SQL Server
+dotnet run --project src/Strategy              # run one pattern's demo
 ```
 
 ## Structure
